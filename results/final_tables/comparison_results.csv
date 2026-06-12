@@ -1,0 +1,7 @@
+Dataset,Algorithm,P@100,P@500,P@1000,P@5000
+Facebook,Common Neighbors,91.0,66.4,47.8,22.26
+Facebook,Jaccard Similarity,2.0,15.6,33.5,20.62
+CA-GrQc,Common Neighbors,95.0,46.0,26.8,7.74
+CA-GrQc,Jaccard Similarity,12.0,11.8,27.9,7.9
+CA-HepTh,Common Neighbors,85.0,34.6,21.4,8.64
+CA-HepTh,Jaccard Similarity,10.0,6.6,14.6,5.16

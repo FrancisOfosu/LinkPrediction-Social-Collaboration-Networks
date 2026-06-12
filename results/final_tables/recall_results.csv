@@ -1,0 +1,7 @@
+Dataset,Algorithm,Hidden Links,Recovered@100,Recall@100,Recovered@500,Recall@500,Recovered@1000,Recall@1000,Recovered@5000,Recall@5000
+facebook,Common Neighbors,4412,91,2.06,332,7.52,478,10.83,1113,25.23
+facebook,Jaccard Similarity,4412,2,0.05,78,1.77,335,7.59,1031,23.37
+ca-GrQc,Common Neighbors,724,95,13.12,230,31.77,268,37.02,387,53.45
+ca-GrQc,Jaccard Similarity,724,12,1.66,59,8.15,279,38.54,395,54.56
+ca-HepTh,Common Neighbors,1299,85,6.54,173,13.32,214,16.47,432,33.26
+ca-HepTh,Jaccard Similarity,1299,10,0.77,33,2.54,146,11.24,258,19.86

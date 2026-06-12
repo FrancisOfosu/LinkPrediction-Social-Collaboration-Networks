@@ -1,0 +1,278 @@
+name,description,query,id,parentId,isFolder
+00_Validation,,,0,,true
+01_Profile_Visualization,,,1,,true
+Show_All_User_Profiles,,"MATCH (u:User)
+RETURN u
+LIMIT 20;",2,1,false
+Show_Multi_Interest_Users,,"MATCH (u:User)
+WHERE size(u.interests) > 1
+RETURN u
+LIMIT 50;",3,1,false
+Count_Sports_Users,,"MATCH (u:User)
+WHERE ""Sports"" IN u.interests
+RETURN count(u);",4,1,false
+Count_Music_Users,,"MATCH (u:User)
+WHERE ""Music"" IN u.interests
+RETURN count(u);",5,1,false
+Count_Science_Users,,"MATCH (u:User)
+WHERE ""Science"" IN u.interests
+RETURN count(u);",6,1,false
+02_Network_Visualization,,,7,,true
+Show_Facebook_Network,,"MATCH (u:User)-[r:CONNECTED_TO]->(v:User)
+RETURN u,r,v
+LIMIT 50;",8,7,false
+Show_GrQc_Network,,"MATCH (u:User)-[r:CONNECTED_TO]->(v:User)
+RETURN u,r,v
+LIMIT 50;",9,7,false
+Show_HepTh_Network,,"MATCH (u:User)-[r:CONNECTED_TO]->(v:User)
+RETURN u,r,v
+LIMIT 50;",10,7,false
+03_Comn_Neigh_Prediction,,,11,,true
+04_Jaccard_Sim_Prediction,,,12,,true
+05_Demos,,,13,,true
+Facebook_CN_Create_Predicted_Link,,"MATCH (u:User {userId:""107""})
+MATCH (v:User {userId:""1584""})
+MERGE (u)-[:PREDICTED_BY_COMMON_NEIGHBORS {
+    dataset:""Facebook"",
+    score:188,
+    hiddenEdgeRecovered:true
+}]->(v);",14,11,false
+Facebook_Jaccard_Create_Predicted_Link,,"MATCH (u:User {userId:""2721""})
+MATCH (v:User {userId:""2824""})
+MERGE (u)-[:PREDICTED_BY_JACCARD {
+    dataset:""Facebook"",
+    score:1.0,
+    hiddenEdgeRecovered:true
+}]->(v);",15,12,false
+GrQc_CN_Create_Predicted_Link,,"MATCH (u:User {userId:""15003""})
+MATCH (v:User {userId:""2741""})
+MERGE (u)-[:PREDICTED_BY_COMMON_NEIGHBORS {
+    dataset:""CA-GrQc"",
+    score:47,
+    hiddenEdgeRecovered:true
+}]->(v);",16,11,false
+GrQc_Jaccard_Create_Predicted_Link,,"MATCH (u:User {userId:""19880""})
+MATCH (v:User {userId:""26048""})
+MERGE (u)-[:PREDICTED_BY_JACCARD {
+    dataset:""CA-GrQc"",
+    score:1.0,
+    hiddenEdgeRecovered:true
+}]->(v);",17,12,false
+HepTh_CN_Create_Predicted_Link,,"MATCH (u:User {userId:""51840""})
+MATCH (v:User {userId:""55443""})
+MERGE (u)-[:PREDICTED_BY_COMMON_NEIGHBORS {
+    dataset:""CA-HepTh"",
+    score:29,
+    hiddenEdgeRecovered:true
+}]->(v);",18,11,false
+HepTh_Jaccard_Create_Predicted_Link,,"MATCH (u:User {userId:""17948""})
+MATCH (v:User {userId:""40""})
+MERGE (u)-[:PREDICTED_BY_JACCARD {
+    dataset:""CA-HepTh"",
+    score:1.0,
+    hiddenEdgeRecovered:true
+}]->(v);",19,12,false
+Demo_03_Facebook_CN_With_Context,,"MATCH (u:User {userId:""107""})
+MATCH (v:User {userId:""1584""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 10;",20,13,false
+Demo_04_Facebook_Jaccard_With_Context,,"MATCH (u:User {userId:""2721""})
+MATCH (v:User {userId:""2824""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_JACCARD]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 10;",21,13,false
+Demo_05_GrQc_CN_With_Context,,"MATCH (u:User {userId:""15003""})
+MATCH (v:User {userId:""2741""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 10;",22,13,false
+Demo_06_GrQc_Jaccard_With_Context,,"MATCH (u:User {userId:""19880""})
+MATCH (v:User {userId:""26048""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_JACCARD]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 10;",23,13,false
+Demo_07_HepTh_CN_With_Context,,"MATCH (u:User {userId:""51840""})
+MATCH (v:User {userId:""55443""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 10;",24,13,false
+Demo_08_HepTh_Jaccard_With_Context,,"MATCH (u:User {userId:""17948""})
+MATCH (v:User {userId:""40""})
+MATCH (u)-[r1:CONNECTED_TO]-(m:User)-[r2:CONNECTED_TO]-(v)
+MATCH (u)-[p:PREDICTED_BY_JACCARD]->(v)
+RETURN u, v, m, r1, r2, p
+LIMIT 30;",25,13,false
+Validate_Database_Name,,CALL db.info();,26,0,false
+Database_Summary,,"MATCH (u:User)
+WITH count(u) AS totalUsers
+
+MATCH ()-[r:CONNECTED_TO]->()
+WITH totalUsers, count(r) AS totalRelationships
+
+MATCH (s:User)
+WHERE ""Sports"" IN s.interests
+WITH totalUsers, totalRelationships, count(s) AS sportsUsers
+
+MATCH (m:User)
+WHERE ""Music"" IN m.interests
+WITH totalUsers, totalRelationships, sportsUsers, count(m) AS musicUsers
+
+MATCH (sc:User)
+WHERE ""Science"" IN sc.interests
+WITH totalUsers, totalRelationships, sportsUsers, musicUsers, count(sc) AS scienceUsers
+
+MATCH (mi:User)
+WHERE size(mi.interests) > 1
+
+RETURN
+totalUsers,
+totalRelationships,
+sportsUsers,
+musicUsers,
+scienceUsers,
+count(mi) AS multiInterestUsers;",27,0,false
+User_Profile_Sample,,"MATCH (u:User)
+RETURN
+u.userId AS userId,
+u.name AS displayName,
+u.interests AS interests
+LIMIT 20;",28,0,false
+All_Prediction_Links,,"MATCH (u)-[r:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN
+r.dataset AS dataset,
+""Common Neighbors"" AS algorithm,
+u.userId AS source,
+v.userId AS target,
+r.score AS score,
+r.hiddenEdgeRecovered AS recoveredHiddenEdge
+
+UNION ALL
+
+MATCH (u)-[r:PREDICTED_BY_JACCARD]->(v)
+RETURN
+r.dataset AS dataset,
+""Jaccard Similarity"" AS algorithm,
+u.userId AS source,
+v.userId AS target,
+r.score AS score,
+r.hiddenEdgeRecovered AS recoveredHiddenEdge;",29,0,false
+Graph_Overview,,"MATCH (u:User)
+WITH count(u) AS users
+
+MATCH ()-[real:CONNECTED_TO]->()
+WITH users, count(real) AS realLinks
+
+OPTIONAL MATCH ()-[cn:PREDICTED_BY_COMMON_NEIGHBORS]->()
+WITH users, realLinks, count(cn) AS commonNeighborPredictions
+
+OPTIONAL MATCH ()-[j:PREDICTED_BY_JACCARD]->()
+
+RETURN
+users,
+realLinks,
+commonNeighborPredictions,
+count(j) AS jaccardPredictions;",30,0,false
+Facebook_All_Predictions_With_Context,,"MATCH (u1:User {userId:""107""})
+MATCH (v1:User {userId:""1584""})
+MATCH (u1)-[r1:CONNECTED_TO]-(m1:User)-[r2:CONNECTED_TO]-(v1)
+MATCH (u1)-[p1:PREDICTED_BY_COMMON_NEIGHBORS]->(v1)
+
+MATCH (u2:User {userId:""2721""})
+MATCH (v2:User {userId:""2824""})
+MATCH (u2)-[r3:CONNECTED_TO]-(m2:User)-[r4:CONNECTED_TO]-(v2)
+MATCH (u2)-[p2:PREDICTED_BY_JACCARD]->(v2)
+
+RETURN u1,v1,m1,r1,r2,p1,u2,v2,m2,r3,r4,p2
+LIMIT 40;",31,13,false
+GrQc_All_Predictions_With_Context,,"MATCH (u1:User {userId:""15003""})
+MATCH (v1:User {userId:""2741""})
+MATCH (u1)-[r1:CONNECTED_TO]-(m1:User)-[r2:CONNECTED_TO]-(v1)
+MATCH (u1)-[p1:PREDICTED_BY_COMMON_NEIGHBORS]->(v1)
+
+MATCH (u2:User {userId:""19880""})
+MATCH (v2:User {userId:""26048""})
+MATCH (u2)-[r3:CONNECTED_TO]-(m2:User)-[r4:CONNECTED_TO]-(v2)
+MATCH (u2)-[p2:PREDICTED_BY_JACCARD]->(v2)
+
+RETURN u1, v1, m1, r1, r2, p1,
+       u2, v2, m2, r3, r4, p2
+LIMIT 40;",32,13,false
+Prediction_Explanation_Table,,"MATCH (u)-[r:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN
+r.dataset AS dataset,
+""Common Neighbors"" AS algorithm,
+u.userId AS source,
+v.userId AS target,
+r.score AS score,
+""Counts shared neighbors"" AS meaning,
+r.hiddenEdgeRecovered AS recoveredHiddenEdge
+
+UNION ALL
+
+MATCH (u)-[r:PREDICTED_BY_JACCARD]->(v)
+RETURN
+r.dataset AS dataset,
+""Jaccard Similarity"" AS algorithm,
+u.userId AS source,
+v.userId AS target,
+r.score AS score,
+""Normalizes shared neighbors by total neighborhood"" AS meaning,
+r.hiddenEdgeRecovered AS recoveredHiddenEdge;",33,0,false
+HepTh_All_Predictions_With_Context,,"MATCH (u1:User {userId:""51840""})
+MATCH (v1:User {userId:""55443""})
+MATCH (u1)-[r1:CONNECTED_TO]-(m1:User)-[r2:CONNECTED_TO]-(v1)
+MATCH (u1)-[p1:PREDICTED_BY_COMMON_NEIGHBORS]->(v1)
+
+MATCH (u2:User {userId:""17948""})
+MATCH (v2:User {userId:""40""})
+MATCH (u2)-[r3:CONNECTED_TO]-(m2:User)-[r4:CONNECTED_TO]-(v2)
+MATCH (u2)-[p2:PREDICTED_BY_JACCARD]->(v2)
+
+RETURN u1, v1, m1, r1, r2, p1,
+       u2, v2, m2, r3, r4, p2
+LIMIT 40;",34,13,false
+grqc_common_neighbors_predicted_link,,"MATCH (u:User {userId:""15003""})
+-[r:PREDICTED_BY_COMMON_NEIGHBORS]->
+(v:User {userId:""2741""})
+RETURN u,r,v;",35,13,false
+facebook_jaccard_predicted_link,,"MATCH (u:User {userId:""2721""})
+-[r:PREDICTED_BY_JACCARD]->
+(v:User {userId:""2824""})
+RETURN u,r,v;",36,13,false
+facebook_common_neighbors_predicted_link,,"MATCH (u:User {userId:""107""})
+-[r:PREDICTED_BY_COMMON_NEIGHBORS]->
+(v:User {userId:""1584""})
+RETURN u,r,v;",37,13,false
+grqc_jaccard_predicted_link,,"MATCH (u:User {userId:""19880""})
+-[r:PREDICTED_BY_JACCARD]->
+(v:User {userId:""26048""})
+RETURN u,r,v;",38,13,false
+hepth_common_neighbors_predicted_link,,"MATCH (u:User {userId:""51840""})
+-[r:PREDICTED_BY_COMMON_NEIGHBORS]->
+(v:User {userId:""55443""})
+RETURN u,r,v;",39,13,false
+hepth_jaccard_predicted_link,,"MATCH (u:User {userId:""17948""})
+-[r:PREDICTED_BY_JACCARD]->
+(v:User {userId:""40""})
+RETURN u,r,v;",40,13,false
+Top 50_predictions,,,41,,true
+CN_Top_Predictions,,"MATCH (u)-[r:PREDICTED_BY_COMMON_NEIGHBORS]->(v)
+RETURN
+u.userId AS Source,
+v.userId AS Target,
+r.score AS Score
+ORDER BY r.score DESC
+LIMIT 20;",42,41,false
+JS_Top''_Predictions,,"MATCH (u)-[r:PREDICTED_BY_JACCARD]->(v)
+RETURN
+u.userId AS Source,
+v.userId AS Target,
+r.score AS Score
+ORDER BY r.score DESC
+LIMIT 20;",43,41,false
